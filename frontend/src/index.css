@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+:where(button, [role='button'], a[href], summary, select, label[for]):not(:disabled) {
+  cursor: pointer;
+}
+:where(button:disabled, [aria-disabled='true']) {
+  cursor: not-allowed;
+}
+
+:where(button, [role='button'], a[href]) {
+  transition:
+    scale 0.12s ease,
+    translate 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease,
+    filter 0.2s ease;
+}
+
+button:active:not(:disabled),
+[role='button']:active:not([aria-disabled='true']) {
+  scale: 0.97;
+}
+
+:where(button, a[href], [role='button'], summary):focus-visible {
+  outline: 2px solid #118ab2;
+  outline-offset: 2px;
+}
+
+@keyframes mentlify-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mentlify-pop {
+  from {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes mentlify-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.page-enter {
+  animation: mentlify-fade 0.28s ease-out;
+}
+
+[role='presentation'] {
+  animation: mentlify-fade 0.2s ease-out;
+}
+[role='dialog'] {
+  animation: mentlify-pop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.rise-in {
+  
+  animation: mentlify-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.card-lift {
+  transition:
+    translate 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.card-lift:hover {
+  translate: 0 -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *:not(.animate-spin) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
